@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAN Vault - Private File Sharing & Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-vault"></i>
+                <h1>LAN Vault</h1>
+            </div>
+            <div class="connection-status">
+                <span class="status-dot online"></span>
+                <span class="status-text">Connected</span>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="files">
+                <i class="fas fa-folder"></i>
+                <span>Files</span>
+            </button>
+            <button class="nav-btn" data-tab="chat">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </button>
+            <button class="nav-btn" data-tab="devices">
+                <i class="fas fa-desktop"></i>
+                <span>Devices</span>
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <section id="files-tab" class="tab-content active">
+                <div class="upload-zone" id="upload-zone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drop files here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="file-input" multiple hidden>
+                </div>
+
+                <div class="files-header">
+                    <h2><i class="fas fa-file"></i> Shared Files</h2>
+                    <div class="files-filter">
+                        <input type="text" placeholder="Search files..." class="search-input">
+                    </div>
+                </div>
+
+                <div class="files-grid" id="files-grid">
+                    <div class="file-card" data-type="image">
+                        <div class="file-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="file-info">
+                            <h4>vacation_photo.jpg</h4>
+                            <p>2.4 MB • 2 hours ago</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                            <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                            <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="document">
+                        <div class="file-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="file-info">
+                            <h4>report_final.pdf</h4>
+                            <p>1.8 MB • 5 hours ago</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                            <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                            <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="video">
+                        <div class="file-icon">
+                            <i class="fas fa-file-video"></i>
+                        </div>
+                        <div class="file-info">
+                            <h4>meeting_record.mp4</h4>
+                            <p>156 MB • Yesterday</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                            <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                            <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="audio">
+                        <div class="file-icon">
+                            <i class="fas fa-file-audio"></i>
+                        </div>
+                        <div class="file-info">
+                            <h4>podcast_ep12.mp3</h4>
+                            <p>45 MB • 2 days ago</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                            <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                            <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="archive">
+                        <div class="file-icon">
+                            <i class="fas fa-file-archive"></i>
+                        </div>
+                        <div class="file-info">
+                            <h4>project_backup.zip</h4>
+                            <p>890 MB • 3 days ago</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                            <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                            <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="file-card" data-type="code">
+                        <div class="file-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div class="file-info">
+                            <h4>app_source.js</h4>
+                            <p>124 KB • 4 days ago</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                            <button class="action-btn share" title="Share"><i class="fas fa-share-alt"></i></button>
+                            <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="storage-info">
+                    <div class="storage-bar">
+                        <div class="storage-used" style="width: 35%;"></div>
+                    </div>
+                    <p><span id="used-storage">1.2</span> GB used of <span id="total-storage">5</span> GB</p>
+                </div>
+            </section>
+
+            <section id="chat-tab" class="tab-content">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <h2><i class="fas fa-users"></i> Group Chat</h2>
+                        <span class="online-count"><span class="count">3</span> online</span>
+                    </div>
+                    <button class="btn-icon" title="Chat Settings"><i class="fas fa-cog"></i></button>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message received">
+                        <div class="message-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">Alex</span>
+                                <span class="message-time">10:32 AM</span>
+                            </div>
+                            <p class="message-text">Hey everyone! Just uploaded the new design files. Check them out!</p>
+                        </div>
+                    </div>
+
+                    <div class="message sent">
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">You</span>
+                                <span class="message-time">10:34 AM</span>
+                            </div>
+                            <p class="message-text">Awesome! Downloading now to review.</p>
+                        </div>
+                    </div>
+
+                    <div class="message received">
+                        <div class="message-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">Sarah</span>
+                                <span class="message-time">10:35 AM</span>
+                            </div>
+                            <p class="message-text">The new UI looks great! Love the color scheme.</p>
+                        </div>
+                    </div>
+
+                    <div class="message received with-file">
+                        <div class="message-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">Mike</span>
+                                <span class="message-time">10:38 AM</span>
+                            </div>
+                            <p class="message-text">Here's the updated presentation:</p>
+                            <div class="message-file">
+                                <i class="fas fa-file-powerpoint"></i>
+                                <span>slides_v2.pptx</span>
+                                <button class="action-btn download"><i class="fas fa-download"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="date-separator">
+                        <span>Today</span>
+                    </div>
+
+                    <div class="message sent">
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">You</span>
+                                <span class="message-time">11:15 AM</span>
+                            </div>
+                            <p class="message-text">Meeting in 15 minutes everyone!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <button class="btn-icon attach" title="Attach File"><i class="fas fa-paperclip"></i></button>
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Type a message...">
+                    <button class="btn-icon emoji" title="Emoji"><i class="fas fa-smile"></i></button>
+                    <button class="btn-send" id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section id="devices-tab" class="tab-content">
+                <div class="devices-header">
+                    <h2><i class="fas fa-server"></i> Connected Devices</h2>
+                </div>
+
+                <div class="devices-list">
+                    <div class="device-card this-device">
+                        <div class="device-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="device-info">
+                            <h4>My Laptop</h4>
+                            <p class="device-ip">192.168.1.100</p>
+                            <span class="device-status online">Online</span>
+                        </div>
+                        <div class="device-badge">This Device</div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="device-info">
+                            <h4>iPhone 15</h4>
+                            <p class="device-ip">192.168.1.101</p>
+                            <span class="device-status online">Online</span>
+                        </div>
+                        <button class="action-btn" title="Remove Device"><i class="fas fa-times"></i></button>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-icon">
+                            <i class="fas fa-tablet-alt"></i>
+                        </div>
+                        <div class="device-info">
+                            <h4>iPad Pro</h4>
+                            <p class="device-ip">192.168.1.102</p>
+                            <span class="device-status online">Online</span>
+                        </div>
+                        <button class="action-btn" title="Remove Device"><i class="fas fa-times"></i></button>
+                    </div>
+
+                    <div class="device-card offline">
+                        <div class="device-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="device-info">
+                            <h4>Office Desktop</h4>
+                            <p class="device-ip">192.168.1.105</p>
+                            <span class="device-status offline">Offline</span>
+                        </div>
+                        <button class="action-btn" title="Remove Device"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+
+                <div class="server-info">
+                    <h3><i class="fas fa-network-wired"></i> Server Info</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Server Port</span>
+                            <span class="info-value">8080</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Max Upload</span>
+                            <span class="info-value">2 GB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Server Uptime</span>
+                            <span class="info-value">7 days</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Files</span>
+                            <span class="info-value">156</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>LAN Vault v1.0 • Local Network Only</p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="share-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Share File</h3>
+                <button class="btn-close" id="close-share"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Share this file with:</p>
+                <div class="device-checkboxes">
+                    <label class="checkbox-item">
+                        <input type="checkbox" checked>
+                        <span>All Devices</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox">
+                        <span>iPhone 15</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox">
+                        <span>iPad Pro</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-share">Cancel</button>
+                <button class="btn btn-primary" id="confirm-share">Share</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
